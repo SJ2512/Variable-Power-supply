@@ -4,8 +4,6 @@ A 24 V / 6 A bench supply built around a bought CC/CV buck module. I made it so 
 
 v1 in a wooden box: November 2025. v2 in a 3D-printed box: March–April 2026.
 
-> This runs from mains. It is a student build and is not safety-certified.
-
 **Video:** https://youtu.be/nKwRiJEsXRk
 
 ## How it is connected
