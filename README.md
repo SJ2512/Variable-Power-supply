@@ -1,211 +1,62 @@
-# Variable Bench Power Supply (0–36V, High Current)
+# Variable Bench Power Supply
 
-## Overview
+A 24 V / 6 A bench supply built around a bought CC/CV buck module. I made it so that I no longer had to wire up a battery and a buck converter for every test.
 
-This project is a high-current adjustable bench power supply designed for electronics prototyping, motor testing, and continuous lab use.
-It was developed as a low-cost, reliable alternative to expensive commercial lab power supplies while maintaining high current capability and stable output.
+v1 in a wooden box: November 2025. v2 in a 3D-printed box: March–April 2026.
 
-The system converts AC mains power into a regulated adjustable DC output capable of driving motors, servos, and embedded systems for extended durations.
+> This runs from mains. It is a student build and is not safety-certified.
 
-Unlike battery-based setups, this unit enables **continuous testing without voltage drop or power interruption**, making it suitable for long-duration robotics and electronics development.
+**Video:** https://youtu.be/nKwRiJEsXRk
 
----
+## How it is connected
 
-## Key Specifications
+```
+Mains -> rocker switch -> 24 V 6 A AC-DC supply (fused)
+                            |-- 200 W CC/CV buck -> banana jacks (adjustable output)
+                            |-- 12 V buck        -> fan, display, LEDs
+```
 
-| Parameter                  | Value                       |
-| -------------------------- | --------------------------- |
-| Input Source               | 24V 6A AC-DC SMPS           |
-| Output Voltage             | 1.2V – 36V adjustable       |
-| Max Current (module rated) | 20A                         |
-| Display Limit              | 10A (panel meter)           |
-| Regulation Type            | CC/CV Buck Regulation       |
-| Efficiency                 | ~95–97% (buck module rated) |
-| Cooling                    | Active fan cooling          |
-| Enclosure                  | Wooden custom enclosure     |
-| Continuous Use             | Multi-hour stable operation |
+## Parts
 
----
+| Part | Notes |
+|---|---|
+| AC-DC supply | 24 V, 6 A |
+| CC/CV buck converter | 200 W, 20 A rated, for the output |
+| Buck converter | 12 V, for the fan, display and LEDs |
+| Voltage and current display | |
+| Multi-turn potentiometers, 100 kΩ | 2, for voltage and current |
+| Rocker switch | 1, for mains |
+| Cooling fan, 12 V, with its own switch | 1 |
+| Indicator LEDs | |
+| 4 mm banana jacks | 1 pair, output |
+| Capacitors and resistors | Output filtering and LEDs |
+| Silicone wire | 14 and 16 AWG, for the high-current paths |
+| Lever connectors and heat shrink | |
+| Enclosure | v1 wood, v2 3D printed |
 
-# Why this project exists
+## What I did
 
-Most student electronics setups rely on batteries and small buck converters, which introduce:
+- Chose the modules, wired them and assembled the supply.
+- Cut the v1 box from wood with a drill and jigsaw.
+- Designed the v2 box in Fusion 360 and 3D printed it.
+- Checked the display against a multimeter.
 
-* Voltage drop during long tests
-* Limited runtime
-* Constant recharging interruptions
-* Inconsistent motor and servo testing
+## Results
 
-Commercial lab power supplies with high current capability are expensive.
+| What | Value |
+|---|---|
+| Highest current tested | 3.8 A |
+| Display error against a multimeter | 1.3–1.9% |
+| Longest runs | 3–5 hours at about 1 A, with only mild warmth near the fan |
 
-This project was built to create a **reliable, high-current, continuously powered bench supply** capable of:
+## Limitations
 
-* Running motors and servos
-* Powering full robotic systems
-* Testing electronics under stable voltage
-* Eliminating battery dependency during development
+- The input gives at most 144 W, so the module's 20 A rating is not available at most voltages. At 12 V out the limit is under 12 A.
+- It has not been tested above 3.8 A.
+- The maximum output voltage has not been measured.
+- Mains earth is not connected yet.
 
-It now serves as the primary lab power source for multiple robotics and embedded projects.
+## What I learned
 
----
-
-# System Architecture
-
-## Input Stage
-
-* 24V 6A AC-DC SMPS supply
-  Provides stable high-voltage DC input to all buck stages.
-
-Includes internal fuse protection for basic safety.
-
----
-
-## Multi-Rail Buck Architecture
-
-The input supply is distributed into three regulated rails:
-
-| Buck Converter           | Purpose                          |
-| ------------------------ | -------------------------------- |
-| Buck 1 → 12V             | Cooling fan & display system     |
-| Buck 2 → Variable (main) | Adjustable output (1.2–36V)      |
-| Buck 3 → 5V              | Indicator LEDs & auxiliary loads |
-
-### Main Output Buck Converter
-
-* Adjustable CC/CV regulation
-* Rated 20A output
-* Multi-turn precision adjustment
-* High efficiency (~97% rated)
-
-This forms the primary adjustable lab output.
-
----
-
-## Control & Interface
-
-**Adjustment**
-
-* 100k multi-turn precision potentiometers
-* Fine voltage and current control
-
-**Monitoring**
-
-* Digital voltmeter/ammeter panel
-* Rated: 100V / 10A display
-* Real-time voltage & current feedback
-
-**Indicators**
-
-* Red LED power indicator
-* Fan switch
-* Main AC rocker switch
-
----
-
-## Power Output Interface
-
-* Banana connector terminals
-* Suitable for high current output
-* Secure connection for motors and electronics
-
----
-
-# Wiring & Internal Design
-
-| Area               | Wire Gauge |
-| ------------------ | ---------- |
-| High current paths | 14–16 AWG  |
-| Low current logic  | 20 AWG     |
-
-Design considerations:
-
-* Thick wiring used for high-current paths
-* Heatshrink insulation on joints
-* Segregated routing for cleaner layout
-* 1000µF capacitor added for voltage smoothing
-
-The system is housed inside a **30.5 × 12.5 cm wooden enclosure** with active cooling.
-
----
-
-# Thermal Management
-
-High current buck converters generate heat under sustained load.
-
-Cooling strategy:
-
-* Active cooling fan powered from dedicated 12V rail
-* Ventilated enclosure
-* Continuous operation tested for multi-hour sessions
-
-No thermal shutdown observed during typical electronics and motor testing.
-
----
-
-# Performance & Real-World Usage
-
-### Voltage Accuracy
-
-Observed comparison with multimeter:
-
-* 4.68V (multimeter) → 4.6V (display)
-* 3.75A (multimeter) → 3.8A (display)
-
-Acceptable deviation for lab usage.
-
-### Stability
-
-* Stable voltage under continuous load
-* No shutdown during extended use
-* Successfully powered robotic arms, motors, and embedded systems for hours
-
-### Typical Uses
-
-* Motor testing
-* Servo testing
-* Embedded system power
-* Robotics debugging
-* General electronics prototyping
-
-This unit replaced battery-based testing entirely.
-
----
-
-# Where it breaks (Limitations)
-
-### Measurement Limit
-
-* Display limited to 10A current reading
-* Full 20A capability not visually monitorable on panel
-
-### High Current Testing
-
-* Not stress-tested continuously at extreme current (15–20A range)
-* Requires further thermal validation at peak load
-
-### Size & Build
-
-* Wooden enclosure not industrial grade
-* Internal wiring dense but functional
-* No modular PCB-based distribution
-
----
-
-# Lessons Learned
-
-* Reliable bench power drastically improves development workflow
-* Wire gauge selection directly impacts safety and efficiency
-* Buck converter quality determines output stability
-* Active cooling becomes mandatory above moderate current levels
-* Continuous power supply is superior to battery testing for development environments
-
----
-
-# Future Improvements (Optional V2)
-
-* Metal enclosure
-* Dedicated PCB power distribution
-* Higher precision display module
-* Digital encoder-based voltage control
-* Thermal monitoring sensor
-* Output protection circuits
+- A dedicated supply removes the battery and buck converter rewiring from every test.
+- Wire gauge should match the current, with thicker wire on the high-current paths.
