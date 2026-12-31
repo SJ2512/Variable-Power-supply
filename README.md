@@ -4,6 +4,8 @@ A 24 V / 6 A bench supply built around a bought CC/CV buck module. I made it so 
 
 v1 in a wooden box: November 2025. v2 in a 3D-printed box: March–April 2026.
 
+![Front of the supply](images/front.jpeg)
+
 **Video:** https://youtu.be/nKwRiJEsXRk
 
 ## How it is connected
@@ -13,6 +15,8 @@ Mains -> rocker switch -> 24 V 6 A AC-DC supply (fused)
                             |-- 200 W CC/CV buck -> banana jacks (adjustable output)
                             |-- 12 V buck        -> fan, display, LEDs
 ```
+
+![Inside the supply](images/inside.jpeg)
 
 ## Parts
 
